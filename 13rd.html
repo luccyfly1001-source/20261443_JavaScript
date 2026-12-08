@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>주문 및 배송 정보</title>
+  <style>
+    body {
+      font-family: "맑은 고딕", sans-serif;
+    }
+    fieldset {
+      width: 550px;
+      margin: 30px auto;
+      padding: 20px 30px;
+      border: 1px solid #999;
+    }
+    legend {
+      font-size: 1.1em;
+      font-weight: bold;
+      padding: 0 5px;
+    }
+    .order-list {
+      padding-left: 20px;
+      margin: 15px 0;
+    }
+    .shipping-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 15px 0;
+    }
+    li {
+      margin-bottom: 15px;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    label.field {
+      display: inline-block;
+      width: 65px;
+    }
+    input[type="text"],
+    input[type="tel"] {
+      width: 410px;
+      height: 28px;
+      padding: 2px 6px;
+      border: 1px solid #888;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+
+  <form name="order">
+    <fieldset>
+      <legend>주문 정보</legend>
+      <ul class="order-list">
+        <li>
+          <label class="field" for="billingName">이름 :</label>
+          <input type="text" id="billingName" name="billingName">
+        </li>
+        <li>
+          <label class="field" for="billingTel">연락처 :</label>
+          <input type="tel" id="billingTel" name="billingTel">
+        </li>
+        <li>
+          <label class="field" for="billingAddr">주소 :</label>
+          <input type="text" id="billingAddr" name="billingAddr">
+        </li>
+      </ul>
+    </fieldset>
+
+    <fieldset>
+      <legend>배송 정보</legend>
+      <ul class="shipping-list">
+        <li>
+          <input type="checkbox" id="shippingInfo" name="shippingInfo">
+          <label for="shippingInfo">주문 정보와 배송 정보가 같습니다</label>
+        </li>
+        <li>
+          <label class="field" for="shippingName">이름 :</label>
+          <input type="text" id="shippingName" name="shippingName">
+        </li>
+        <li>
+          <label class="field" for="shippingTel">연락처 :</label>
+          <input type="tel" id="shippingTel" name="shippingTel">
+        </li>
+        <li>
+          <label class="field" for="shippingAddr">주소 :</label>
+          <input type="text" id="shippingAddr" name="shippingAddr">
+        </li>
+      </ul>
+    </fieldset>
+  </form>
+
+  <script>
+    const check = document.querySelector("#shippingInfo");
+
+    check.addEventListener("click", function () {
+      if (check.checked) {
+        document.querySelector("#shippingName").value = document.querySelector("#billingName").value;
+        document.querySelector("#shippingTel").value = document.querySelector("#billingTel").value;
+        document.querySelector("#shippingAddr").value = document.querySelector("#billingAddr").value;
+      } else {
+        document.querySelector("#shippingName").value = "";
+        document.querySelector("#shippingTel").value = "";
+        document.querySelector("#shippingAddr").value = "";
+      }
+    });
+  </script>
+
+</body>
+</html>
